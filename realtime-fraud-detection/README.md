@@ -1,8 +1,8 @@
-# ⚡ Real-Time Fraud Detection System (Kafka + PySpark + ML + Grafana)
+#  Real-Time Fraud Detection System (Kafka + PySpark + ML + Grafana)
 
 Identify and flag fraudulent transactions **in real time** using Kafka streams, Spark Structured Streaming, a trained IsolationForest/XGBoost model, and Grafana for monitoring.
 
-## 🧱 Architecture
+##  Architecture
 ```
 Kafka Producer  -->  Kafka Topic: transactions
                          |
@@ -18,7 +18,7 @@ Kafka Producer  -->  Kafka Topic: transactions
                    Optional: FastAPI scoring service (/score)
 ```
 
-## 🧰 Stack
+##  Stack
 - **Kafka** (Bitnami images) for streaming ingestion
 - **PySpark Structured Streaming** for real-time processing
 - **IsolationForest** (scikit-learn) or XGBoost for anomaly detection
@@ -27,7 +27,7 @@ Kafka Producer  -->  Kafka Topic: transactions
 - **FastAPI** (+ Uvicorn) for real-time scoring API
 - **Docker Compose** to orchestrate services
 
-## 🚀 Quickstart
+##  Quickstart
 
 > **Prereqs**: Docker + Docker Compose installed.
 
@@ -68,12 +68,12 @@ docker compose up -d api
 # POST http://localhost:8000/score
 ```
 
-## 🧪 Topics & Tables
+##  Topics & Tables
 - Kafka Topics: `transactions`, `fraud_alerts` (written by Spark to Postgres, but topic provided if needed)
 - Postgres DB: `frauddb`
   - Table `fraud_alerts(id, ts, user_id, merchant_id, amount, score, reason, payload_json)`
 
-## 📁 Repo Layout
+##  Repo Layout
 ```
 api/                # FastAPI microservice
 spark_app/          # Spark Structured Streaming job
@@ -85,7 +85,7 @@ docker-compose.yml  # Orchestrates infra
 requirements.txt    # Python deps for local tools
 ```
 
-## 📝 Notes
+##  Notes
 - Spark loads and broadcasts `IsolationForest` and scores micro-batches.
 - For production: add schema registry, MLflow, CI/CD, secrets manager.
 - XGBoost path: swap the scorer in `spark_app/streaming_job.py` and retrain with `xgboost`.
